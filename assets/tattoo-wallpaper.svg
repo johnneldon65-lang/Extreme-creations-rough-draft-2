@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 520">
+  <rect width="520" height="520" fill="none"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M260 55c48 34 86 76 114 126 28 50 42 103 42 159M260 55c-48 34-86 76-114 126-28 50-42 103-42 159" stroke="#d8bf88" stroke-opacity=".18" stroke-width="2"/>
+    <path d="M260 465c48-34 86-76 114-126 28-50 42-103 42-159M260 465c-48-34-86-76-114-126-28-50-42-103-42-159" stroke="#ad93c7" stroke-opacity=".16" stroke-width="2"/>
+    <path d="M58 260c72-61 139-61 202 0 63-61 130-61 202 0M58 260c72 61 139 61 202 0 63 61 130 61 202 0" stroke="#d8bf88" stroke-opacity=".16" stroke-width="2"/>
+    <circle cx="260" cy="260" r="122" stroke="#ad93c7" stroke-opacity=".13" stroke-width="2"/>
+    <circle cx="260" cy="260" r="72" stroke="#d8bf88" stroke-opacity=".13" stroke-width="2"/>
+    <path d="M260 118c-20 27-33 51-33 77 0 25 13 43 33 43s33-18 33-43c0-26-13-50-33-77Z" stroke="#d8bf88" stroke-opacity=".18" stroke-width="2"/>
+    <path d="M260 292c-8 48-21 88-44 121M260 292c8 48 21 88 44 121" stroke="#ad93c7" stroke-opacity=".14" stroke-width="2"/>
+    <path d="M220 350c-27-15-52-9-72 18 30 11 54 5 72-18ZM300 350c27-15 52-9 72 18-30 11-54 5-72-18Z" stroke="#d8bf88" stroke-opacity=".14" stroke-width="2"/>
+    <path d="M89 96c30 4 52 24 60 54M431 96c-30 4-52 24-60 54M89 424c30-4 52-24 60-54M431 424c-30-4-52-24-60-54" stroke="#ad93c7" stroke-opacity=".17" stroke-width="2"/>
+    <path d="M75 260h62M383 260h62M260 75v62M260 383v62" stroke="#d8bf88" stroke-opacity=".11" stroke-width="2"/>
+  </g>
+</svg>

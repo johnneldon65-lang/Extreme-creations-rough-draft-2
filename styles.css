@@ -1,0 +1,1185 @@
+:root {
+  --black: #030305;
+  --ink: #09090c;
+  --graphite: #101014;
+  --graphite-2: #17151c;
+  --graphite-3: #201b27;
+  --plum: #4a335f;
+  --plum-2: #6f4d87;
+  --plum-soft: #ad93c7;
+  --bronze: #b28c53;
+  --bronze-soft: #d8bf88;
+  --text: #f7f4f8;
+  --muted: #bdb6c3;
+  --line: rgba(216, 191, 136, 0.16);
+  --radius: 8px;
+  --shadow: 0 18px 54px rgba(0, 0, 0, 0.5);
+  --header-height: 82px;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 86px;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background:
+    url("assets/tattoo-wallpaper.svg") center top / 420px 420px repeat,
+    url("assets/noise-texture.svg"),
+    radial-gradient(circle at 18% 10%, rgba(74, 51, 95, 0.22), transparent 28rem),
+    radial-gradient(circle at 88% 18%, rgba(178, 140, 83, 0.08), transparent 26rem),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.018) 1px, transparent 1px),
+    linear-gradient(45deg, rgba(216, 191, 136, 0.014) 1px, transparent 1px),
+    radial-gradient(circle at 14% 12%, rgba(74, 51, 95, 0.24), transparent 30rem),
+    radial-gradient(circle at 88% 16%, rgba(178, 140, 83, 0.08), transparent 28rem),
+    linear-gradient(180deg, #050507, #0b0b0f 34%, #060608 100%);
+  background-size: 420px 420px, 180px 180px, auto, auto, 96px 96px, 96px 96px, auto, auto, auto;
+  color: var(--text);
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+  padding-bottom: 74px;
+}
+
+body.menu-open {
+  overflow: hidden;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+.skip-link {
+  position: fixed;
+  left: 1rem;
+  top: -6rem;
+  z-index: 100;
+  border-radius: var(--radius);
+  background: var(--bronze-soft);
+  color: var(--black);
+  padding: 0.8rem 1rem;
+  font-weight: 800;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+.container {
+  width: min(100% - 32px, 1160px);
+  margin-inline: auto;
+}
+
+.section-pad {
+  padding: 4.8rem 0;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  border-bottom: 1px solid rgba(216, 191, 136, 0.13);
+  background: rgba(3, 3, 5, 0.9);
+  backdrop-filter: blur(20px);
+}
+
+.header-inner {
+  width: min(100% - 28px, 1180px);
+  min-height: var(--header-height);
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.brand-logo-img {
+  width: clamp(190px, 54vw, 228px);
+  height: auto;
+  filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.42));
+}
+
+.menu-toggle {
+  width: 48px;
+  height: 48px;
+  display: inline-grid;
+  place-content: center;
+  gap: 5px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text);
+}
+
+.menu-toggle span {
+  width: 22px;
+  height: 2px;
+  border-radius: 99px;
+  background: currentColor;
+  transition: transform 180ms ease, opacity 180ms ease;
+}
+
+.menu-toggle[aria-expanded="true"] span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.menu-toggle[aria-expanded="true"] span:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-toggle[aria-expanded="true"] span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+.primary-nav {
+  position: fixed;
+  inset: var(--header-height) 0 auto 0;
+  display: grid;
+  gap: 0.2rem;
+  padding: 1rem;
+  border-bottom: 1px solid var(--line);
+  background: rgba(8, 8, 11, 0.98);
+  box-shadow: var(--shadow);
+  transform: translateY(-120%);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 220ms ease, opacity 220ms ease;
+}
+
+.primary-nav.is-open {
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.primary-nav a {
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  border-radius: var(--radius);
+  padding: 0.75rem 0.95rem;
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.primary-nav a:hover,
+.primary-nav a:focus-visible {
+  background: rgba(111, 77, 135, 0.16);
+  color: #fff;
+}
+
+.primary-nav .nav-call {
+  justify-content: center;
+  margin-top: 0.4rem;
+  background: linear-gradient(135deg, var(--bronze), var(--bronze-soft));
+  color: #0c0a08;
+  box-shadow: 0 12px 28px rgba(178, 140, 83, 0.16);
+}
+
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.services,
+.artists,
+.contact,
+.studio-proof {
+  position: relative;
+  background:
+    linear-gradient(rgba(8, 8, 11, 0.82), rgba(8, 8, 11, 0.86)),
+    url("assets/tattoo-wallpaper.svg") 50% 0 / 360px 360px repeat,
+    url("assets/noise-texture.svg"),
+    radial-gradient(circle at 86% 18%, rgba(74, 51, 95, 0.22), transparent 24rem),
+    radial-gradient(circle at 12% 88%, rgba(178, 140, 83, 0.085), transparent 20rem),
+    linear-gradient(180deg, #121219, #09090d 58%, #0d0d12);
+  background-size: auto, 360px 360px, 180px 180px, auto, auto, auto;
+}
+
+.gallery,
+.aftercare,
+.bottom-cta {
+  position: relative;
+  background:
+    linear-gradient(rgba(3, 3, 5, 0.76), rgba(3, 3, 5, 0.82)),
+    url("assets/tattoo-wallpaper.svg") center top / 390px 390px repeat,
+    url("assets/ornamental-pattern.svg") 88% 8% / 560px 560px no-repeat,
+    url("assets/noise-texture.svg"),
+    radial-gradient(circle at 16% 20%, rgba(74, 51, 95, 0.24), transparent 24rem),
+    radial-gradient(circle at 80% 82%, rgba(178, 140, 83, 0.055), transparent 22rem),
+    linear-gradient(180deg, #050507, #0b0a0f 54%, #060608);
+  background-size: auto, 390px 390px, 560px 560px, 180px 180px, auto, auto, auto;
+}
+
+.services::before,
+.gallery::before,
+.artists::before,
+.aftercare::before,
+.contact::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, transparent, rgba(216, 191, 136, 0.12), transparent) top center / 100% 1px no-repeat,
+    linear-gradient(90deg, transparent, rgba(173, 147, 199, 0.08), transparent) bottom center / 100% 1px no-repeat;
+}
+
+.section-heading::after {
+  content: "";
+  display: block;
+  width: 82px;
+  height: 2px;
+  margin-top: 1.2rem;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--bronze), rgba(111, 77, 135, 0.52), transparent);
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(rgba(4, 4, 7, 0.34), rgba(4, 4, 7, 0.5)),
+    url("assets/noise-texture.svg"),
+    url("assets/ink-wash.svg") center / cover no-repeat,
+    url("assets/ornamental-pattern.svg") 74% 50% / 620px 620px no-repeat,
+    radial-gradient(circle at 68% 34%, rgba(74, 51, 95, 0.18), transparent 19rem),
+    radial-gradient(circle at 18% 76%, rgba(178, 140, 83, 0.08), transparent 18rem),
+    linear-gradient(115deg, rgba(3, 3, 5, 0.28), transparent 38%, rgba(0, 0, 0, 0.42)),
+    linear-gradient(135deg, rgba(74, 51, 95, 0.2), rgba(178, 140, 83, 0.045), transparent 54%),
+    url("assets/smoke-accent.svg") center / cover no-repeat;
+  background-size: auto, 180px 180px, cover, 620px 620px, auto, auto, auto, auto, cover;
+  opacity: 0.86;
+  animation: heroPulse 12s ease-in-out infinite alternate;
+  transform: translate3d(0, calc(var(--scroll-y, 0) * 0.018px), 0) scale(1.03);
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.22;
+  background:
+    radial-gradient(circle at center, transparent 0 38%, rgba(216, 191, 136, 0.42) 38.2%, transparent 38.8%),
+    linear-gradient(135deg, transparent 48%, rgba(173, 147, 199, 0.25) 49%, transparent 50%),
+    linear-gradient(45deg, transparent 48%, rgba(178, 140, 83, 0.2) 49%, transparent 50%);
+  background-size: 560px 560px, 180px 180px, 180px 180px;
+  background-position: 70% 54%, center, center;
+}
+
+.hero-grid {
+  position: relative;
+  display: grid;
+  gap: 2rem;
+}
+
+.hero-copy {
+  width: min(100%, 390px);
+  position: relative;
+  z-index: 2;
+}
+
+.hero-badge {
+  width: fit-content;
+  max-width: 100%;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0 0 1rem;
+  border: 1px solid rgba(216, 191, 136, 0.22);
+  border-radius: 999px;
+  background: rgba(16, 16, 20, 0.72);
+  color: var(--bronze-soft);
+  padding: 0.48rem 0.72rem;
+  font-size: 0.74rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  line-height: 1.15;
+  text-transform: uppercase;
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.24);
+}
+
+.hero-badge::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  flex: 0 0 7px;
+  border-radius: 50%;
+  background: var(--bronze-soft);
+  box-shadow: 0 0 0 4px rgba(178, 140, 83, 0.14);
+}
+
+.eyebrow {
+  margin: 0 0 0.7rem;
+  color: var(--bronze-soft);
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+h1,
+h2,
+h3,
+p {
+  overflow-wrap: anywhere;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: Oswald, Inter, sans-serif;
+  line-height: 1.05;
+  letter-spacing: 0;
+}
+
+h1 {
+  max-width: 12ch;
+  font-size: clamp(2.75rem, 12vw, 4.1rem);
+  text-transform: uppercase;
+}
+
+h1 span {
+  display: block;
+}
+
+h2 {
+  max-width: 14ch;
+  font-size: clamp(2.05rem, 10vw, 3.5rem);
+  text-transform: uppercase;
+}
+
+h3 {
+  font-size: 1.28rem;
+}
+
+.hero-subtext {
+  max-width: 34rem;
+  margin: 1.2rem 0 0;
+  color: var(--muted);
+  font-size: 1.08rem;
+}
+
+.hero-proof {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.1rem;
+}
+
+.hero-proof span {
+  border: 1px solid rgba(173, 147, 199, 0.2);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.035);
+  color: var(--muted);
+  padding: 0.38rem 0.62rem;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.hero-actions,
+.contact-actions {
+  display: grid;
+  gap: 0.8rem;
+  margin-top: 1.5rem;
+}
+
+.button {
+  min-height: 52px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  padding: 0.9rem 1.15rem;
+  font-weight: 800;
+  text-align: center;
+  transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease, background 220ms ease, color 220ms ease;
+}
+
+.button:hover,
+.button:focus-visible {
+  transform: translateY(-2px);
+  border-color: rgba(216, 191, 136, 0.42);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.32);
+}
+
+.button-primary {
+  background: linear-gradient(135deg, #a9834d, var(--bronze-soft));
+  color: #0b0907;
+  box-shadow: 0 14px 34px rgba(178, 140, 83, 0.18);
+}
+
+.button-primary:hover,
+.button-primary:focus-visible {
+  box-shadow: 0 18px 42px rgba(178, 140, 83, 0.24);
+}
+
+.button-secondary {
+  border-color: rgba(173, 147, 199, 0.34);
+  background: rgba(74, 51, 95, 0.2);
+  color: #fff;
+}
+
+.button-ghost {
+  border-color: var(--line);
+  background: rgba(255, 255, 255, 0.025);
+  color: var(--text);
+}
+
+.hero-art {
+  position: relative;
+  min-height: 350px;
+  display: grid;
+  place-items: center;
+  z-index: 1;
+}
+
+.hero-logo-card {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 380px);
+  aspect-ratio: 1.22;
+  display: grid;
+  place-content: center;
+  border: 1px solid rgba(216, 191, 136, 0.18);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at center, rgba(111, 77, 135, 0.16), transparent 62%),
+    linear-gradient(145deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.012));
+  box-shadow: 0 24px 90px rgba(0, 0, 0, 0.5), inset 0 0 30px rgba(216, 191, 136, 0.055);
+  text-align: center;
+  padding: 1.1rem;
+}
+
+.hero-logo-card::before,
+.hero-logo-card::after {
+  content: "";
+  position: absolute;
+  inset: -18px;
+  border: 1px solid rgba(216, 191, 136, 0.14);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.hero-logo-card::after {
+  inset: 20px;
+  border-color: rgba(173, 147, 199, 0.14);
+}
+
+.hero-logo-img {
+  width: 100%;
+  max-width: 350px;
+  margin: auto;
+  filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.32));
+}
+
+.flash-stack {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.flash-stack img {
+  position: absolute;
+  width: 132px;
+  filter: drop-shadow(0 18px 22px rgba(0, 0, 0, 0.38)) saturate(0.58);
+  opacity: 0.42;
+}
+
+.flash-stack img:nth-child(1) {
+  left: 0;
+  bottom: 8%;
+  transform: rotate(-12deg);
+}
+
+.flash-stack img:nth-child(2) {
+  right: -4px;
+  top: 2%;
+  transform: rotate(10deg);
+}
+
+.flash-stack img:nth-child(3) {
+  right: 8%;
+  bottom: 0;
+  width: 96px;
+  transform: rotate(15deg);
+}
+
+.section-heading {
+  max-width: 44rem;
+  position: relative;
+  margin-bottom: 1.9rem;
+}
+
+.section-heading p:not(.eyebrow) {
+  color: var(--muted);
+}
+
+.card-grid,
+.artist-grid,
+.gallery-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.services-grid {
+  grid-template-columns: 1fr;
+}
+
+.service-card,
+.artist-card,
+.aftercare-list article,
+.contact-panel,
+.about-panel,
+.proof-panel,
+.cta-panel {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.018)),
+    var(--graphite);
+  box-shadow: 0 12px 38px rgba(0, 0, 0, 0.24);
+}
+
+.service-card::after,
+.artist-card::after,
+.aftercare-list article::after,
+.contact-panel::after,
+.about-panel::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 52px;
+  height: 52px;
+  border-top: 1px solid rgba(216, 191, 136, 0.32);
+  border-right: 1px solid rgba(216, 191, 136, 0.32);
+  border-top-right-radius: var(--radius);
+  opacity: 0.82;
+  pointer-events: none;
+}
+
+.service-card,
+.artist-card,
+.aftercare-list article {
+  padding: 1.25rem;
+  transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease, background 220ms ease;
+}
+
+.service-card:hover,
+.artist-card:hover,
+.aftercare-list article:hover,
+.gallery-grid figure:hover {
+  transform: translateY(-4px);
+  border-color: rgba(216, 191, 136, 0.32);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.022)),
+    var(--graphite-2);
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.38);
+}
+
+.icon-wrap {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 1rem;
+  border-radius: var(--radius);
+  background: rgba(74, 51, 95, 0.34);
+  color: var(--plum-soft);
+  box-shadow: inset 0 0 0 1px rgba(216, 191, 136, 0.08);
+}
+
+.icon-wrap svg {
+  width: 25px;
+  height: 25px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+.service-card p,
+.artist-card p,
+.aftercare-list p,
+.about-panel p,
+.contact-info p,
+.footer-info {
+  color: var(--muted);
+}
+
+.about-panel {
+  display: grid;
+  gap: 1rem;
+  padding: 1.2rem;
+  background:
+    linear-gradient(rgba(20, 18, 25, 0.84), rgba(20, 18, 25, 0.9)),
+    url("assets/tattoo-wallpaper.svg") calc(100% + 60px) center / 340px 340px repeat,
+    url("assets/ornamental-pattern.svg") calc(100% + 150px) center / 460px 460px no-repeat,
+    url("assets/noise-texture.svg"),
+    linear-gradient(135deg, rgba(74, 51, 95, 0.18), rgba(178, 140, 83, 0.055)),
+    var(--graphite-2);
+  background-size: auto, 340px 340px, 460px 460px, 180px 180px, auto, auto;
+}
+
+.about-panel h2 {
+  max-width: 14ch;
+}
+
+.gallery-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.gallery-grid figure {
+  position: relative;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--graphite-2);
+  aspect-ratio: 0.78;
+  transition: transform 240ms ease, box-shadow 240ms ease, border-color 240ms ease;
+}
+
+.gallery-grid figure::before {
+  content: "Shop Gallery";
+  position: absolute;
+  top: 0.6rem;
+  left: 0.6rem;
+  z-index: 2;
+  border: 1px solid rgba(216, 191, 136, 0.25);
+  border-radius: 999px;
+  background: rgba(3, 3, 5, 0.68);
+  color: var(--bronze-soft);
+  padding: 0.26rem 0.48rem;
+  font-size: 0.62rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.gallery-grid figure::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(3, 3, 5, 0.05), rgba(3, 3, 5, 0.58));
+  opacity: 0.76;
+  pointer-events: none;
+  transition: opacity 220ms ease;
+}
+
+.gallery-grid img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.86) contrast(1.02);
+  transition: transform 420ms ease, filter 420ms ease;
+}
+
+.gallery-grid figure:hover img {
+  transform: scale(1.05);
+  filter: saturate(0.94) contrast(1.06);
+}
+
+.gallery-grid figure:hover::after {
+  opacity: 0.52;
+}
+
+.gallery-grid figcaption {
+  position: absolute;
+  left: 0.55rem;
+  right: 0.55rem;
+  bottom: 0.55rem;
+  z-index: 3;
+  border-radius: var(--radius);
+  background: rgba(5, 4, 7, 0.74);
+  padding: 0.45rem 0.55rem;
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-align: center;
+}
+
+.artist-grid {
+  grid-template-columns: 1fr;
+}
+
+.artist-photo {
+  overflow: hidden;
+  margin-bottom: 1rem;
+  border-radius: var(--radius);
+  aspect-ratio: 1.1;
+  background: var(--graphite-3);
+}
+
+.artist-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.artist-card span {
+  display: inline-flex;
+  margin-top: 0.3rem;
+  color: var(--bronze-soft);
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+
+.aftercare-list {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.aftercare-list article {
+  padding: 1.15rem;
+}
+
+.studio-proof,
+.bottom-cta {
+  padding-block: 3.2rem;
+}
+
+.proof-panel,
+.cta-panel {
+  padding: 1.3rem;
+  background:
+    linear-gradient(rgba(15, 15, 20, 0.8), rgba(15, 15, 20, 0.9)),
+    url("assets/tattoo-wallpaper.svg") center / 360px 360px repeat,
+    url("assets/ornamental-pattern.svg") 110% 50% / 450px 450px no-repeat,
+    url("assets/noise-texture.svg"),
+    radial-gradient(circle at 88% 20%, rgba(178, 140, 83, 0.12), transparent 18rem),
+    linear-gradient(135deg, rgba(74, 51, 95, 0.2), rgba(255, 255, 255, 0.018)),
+    var(--graphite);
+  background-size: auto, 360px 360px, 450px 450px, 180px 180px, auto, auto, auto;
+}
+
+.proof-panel blockquote {
+  margin: 0;
+  max-width: 13ch;
+  color: var(--text);
+  font-family: Oswald, Inter, sans-serif;
+  font-size: clamp(2rem, 9vw, 3.4rem);
+  font-weight: 700;
+  line-height: 1.06;
+  text-transform: uppercase;
+}
+
+.proof-panel p:last-child,
+.cta-panel p {
+  color: var(--muted);
+}
+
+.cta-panel {
+  display: grid;
+  gap: 1.4rem;
+}
+
+.cta-panel h2 {
+  max-width: 11ch;
+}
+
+.cta-actions {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.contact-grid {
+  display: grid;
+  gap: 1.4rem;
+}
+
+.contact {
+  background:
+    linear-gradient(rgba(7, 7, 10, 0.78), rgba(7, 7, 10, 0.88)),
+    url("assets/tattoo-wallpaper.svg") center / 400px 400px repeat,
+    url("assets/ornamental-pattern.svg") -180px 30% / 560px 560px no-repeat,
+    url("assets/noise-texture.svg"),
+    radial-gradient(circle at 80% 24%, rgba(74, 51, 95, 0.28), transparent 24rem),
+    radial-gradient(circle at 18% 92%, rgba(178, 140, 83, 0.1), transparent 22rem),
+    linear-gradient(180deg, #0f0f14, #070709);
+  background-size: auto, 400px 400px, 560px 560px, 180px 180px, auto, auto, auto;
+}
+
+.contact-info h2 {
+  max-width: 11ch;
+}
+
+.contact-details {
+  display: grid;
+  gap: 0.6rem;
+  margin-top: 1.4rem;
+  color: var(--muted);
+  font-style: normal;
+}
+
+.contact-details a,
+.footer-info a {
+  color: #fff;
+  text-decoration: underline;
+  text-decoration-color: rgba(216, 191, 136, 0.68);
+  text-underline-offset: 0.22rem;
+}
+
+.contact-panel {
+  display: grid;
+  gap: 1rem;
+  padding: 1rem;
+}
+
+.map-placeholder {
+  min-height: 230px;
+  display: grid;
+  place-content: center;
+  gap: 0.32rem;
+  border: 1px solid rgba(216, 191, 136, 0.18);
+  border-radius: var(--radius);
+  background:
+    url("assets/noise-texture.svg"),
+    linear-gradient(135deg, rgba(74, 51, 95, 0.16), rgba(178, 140, 83, 0.075)),
+    url("assets/map-placeholder.svg") center / cover no-repeat;
+  background-size: 180px 180px, auto, cover;
+  text-align: center;
+}
+
+.map-placeholder span {
+  color: var(--bronze-soft);
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: 0.82rem;
+}
+
+.map-placeholder strong {
+  font-family: Oswald, sans-serif;
+  font-size: 1.9rem;
+  text-transform: uppercase;
+}
+
+.map-placeholder a {
+  color: #fff;
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 0.2rem;
+}
+
+.contact-form {
+  display: grid;
+  gap: 0.82rem;
+}
+
+.contact-form label {
+  display: grid;
+  gap: 0.4rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: rgba(5, 4, 7, 0.68);
+  color: #fff;
+  padding: 0.88rem 0.9rem;
+  outline: none;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  border-color: rgba(216, 191, 136, 0.6);
+  box-shadow: 0 0 0 3px rgba(178, 140, 83, 0.1);
+}
+
+.site-footer {
+  border-top: 1px solid var(--line);
+  background:
+    linear-gradient(rgba(3, 3, 5, 0.84), rgba(3, 3, 5, 0.94)),
+    url("assets/tattoo-wallpaper.svg") center / 360px 360px repeat,
+    url("assets/noise-texture.svg"),
+    radial-gradient(circle at 20% 0%, rgba(74, 51, 95, 0.14), transparent 18rem),
+    linear-gradient(180deg, #08080b, #030305);
+  background-size: auto, 360px 360px, 180px 180px, auto, auto;
+  padding: 2rem 0 6rem;
+}
+
+.footer-grid,
+.footer-info {
+  display: grid;
+  gap: 1rem;
+}
+
+.footer-grid p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.mobile-cta {
+  position: fixed;
+  left: 0;
+  right: 0;
+  width: 100vw;
+  bottom: 0;
+  z-index: 60;
+  display: grid;
+  grid-template-columns: 39vw 61vw;
+  gap: 1px;
+  border-top: 1px solid rgba(216, 191, 136, 0.16);
+  background: rgba(3, 3, 5, 0.94);
+  backdrop-filter: blur(16px);
+}
+
+.mobile-cta a {
+  min-width: 0;
+  min-height: 62px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 0.55rem;
+  color: #fff;
+  font-size: clamp(0.78rem, 3.5vw, 0.9rem);
+  font-weight: 900;
+  line-height: 1.18;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.mobile-cta a:first-child {
+  background: linear-gradient(135deg, var(--bronze), var(--bronze-soft));
+  color: #0b0907;
+}
+
+.mobile-cta a:last-child {
+  background: rgba(74, 51, 95, 0.58);
+  justify-content: flex-start;
+  padding-left: 0.9rem;
+}
+
+.animations-ready .reveal {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+  transition:
+    opacity 720ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 720ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+.animations-ready .reveal.slide-left {
+  transform: translate3d(-34px, 0, 0);
+}
+
+.animations-ready .reveal.slide-right {
+  transform: translate3d(34px, 0, 0);
+}
+
+.animations-ready .reveal.scale-in {
+  transform: scale(0.96);
+}
+
+.animations-ready .reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.animations-ready .hero .reveal {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes heroPulse {
+  from {
+    filter: brightness(0.94);
+    transform: scale(1);
+  }
+  to {
+    filter: brightness(1.05);
+    transform: scale(1.025);
+  }
+}
+
+@media (min-width: 768px) {
+  body {
+    padding-bottom: 0;
+  }
+
+  .container {
+    width: min(100% - 48px, 1160px);
+  }
+
+  .section-pad {
+    padding: 6rem 0;
+  }
+
+  .menu-toggle,
+  .mobile-cta {
+    display: none;
+  }
+
+  .primary-nav {
+    position: static;
+    display: flex;
+    align-items: center;
+    gap: 0.1rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    transform: none;
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .primary-nav a {
+    min-height: 42px;
+    padding: 0.55rem 0.68rem;
+    font-size: 0.88rem;
+  }
+
+  .brand-logo-img {
+    width: 232px;
+  }
+
+  .primary-nav .nav-call {
+    margin: 0 0 0 0.45rem;
+    padding-inline: 1rem;
+  }
+
+  .hero {
+    min-height: 760px;
+  }
+
+  .hero-grid {
+    grid-template-columns: minmax(0, 1.02fr) minmax(310px, 0.78fr);
+    align-items: center;
+  }
+
+  .hero-copy {
+    width: auto;
+  }
+
+  h1 {
+    font-size: clamp(4.2rem, 8vw, 7rem);
+  }
+
+  .hero-actions,
+  .contact-actions {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .button {
+    min-width: 150px;
+  }
+
+  .about-panel,
+  .contact-grid,
+  .cta-panel {
+    grid-template-columns: 0.95fr 1.05fr;
+    align-items: center;
+  }
+
+  .cta-actions {
+    justify-self: end;
+    min-width: min(100%, 390px);
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .services-grid,
+  .artist-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .aftercare-list {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr 1.4fr 0.8fr;
+    align-items: start;
+  }
+}
+
+@media (min-width: 1024px) {
+  .primary-nav a {
+    padding-inline: 0.85rem;
+    font-size: 0.94rem;
+  }
+
+  .services-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .artist-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .hero-logo-card {
+    width: min(100%, 470px);
+  }
+
+  .hero-logo-img {
+    max-width: 430px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .animations-ready .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
